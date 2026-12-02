@@ -1,0 +1,31 @@
+{
+  "note": "Bỏ FDA gây vệt màu ở thu5, chỉ dán thêm người/xe sắc nét lên 30 ảnh thật (apply_to=real, paste_person=2, paste_car=1), kết hợp mosaic=0.4, fliplr=0.5, tăng imgsz=640 và mở khóa backbone (freeze=0, iterations=480) để phát hiện vật nhỏ tốt hơn.",
+  "real": 2,
+  "synth": {
+    "count": 90,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.1,
+    "hsv_s": 0.2,
+    "hsv_v": 0.2,
+    "mosaic": 0.4,
+    "mixup": 0.1
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "real",
+    "paste_car": 1,
+    "paste_person": 2,
+    "brightness": 0.15,
+    "contrast": 0.15,
+    "blur": 0.3,
+    "jpeg": 15
+  },
+  "iterations": 480,
+  "imgsz": 640,
+  "freeze": 0
+}

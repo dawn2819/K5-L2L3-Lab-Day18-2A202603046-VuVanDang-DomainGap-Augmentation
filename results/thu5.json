@@ -1,0 +1,100 @@
+{
+  "name": "thu5",
+  "seed": 0,
+  "config": {
+    "note": "Kết hợp augmentation nâng cao: dùng FDA (style=fda) đưa phân bố màu ảnh synth về giống ảnh thật, dán thêm ô tô/người cỡ nhỏ (paste_car=3, paste_person=3) kèm blur/noise/jpeg nhẹ, và bật mosaic=0.5, mixup=0.1, scale=0.15 để tăng độ đa dạng của person và vật nhỏ.",
+    "real": 3,
+    "synth": {
+      "count": 90,
+      "night": 0,
+      "min_car": 1,
+      "exclude": "experiments/synth_exclude.txt"
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "scale": 0.15,
+      "hsv_s": 0.2,
+      "hsv_v": 0.2,
+      "mosaic": 0.5,
+      "mixup": 0.1
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "all",
+      "style": "fda",
+      "paste_car": 3,
+      "paste_person": 3,
+      "brightness": 0.2,
+      "contrast": 0.2,
+      "saturation": 0.2,
+      "blur": 0.6,
+      "noise": 6,
+      "jpeg": 25
+    },
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 90,
+    "synth": 90,
+    "augmented": 120
+  },
+  "device": "cpu",
+  "train_seconds": 1156,
+  "labels": "5907072718f5",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 25,
+        "tp": 12,
+        "fp": 16,
+        "ap50": 40.6,
+        "recall": 48.0,
+        "precision": 42.9
+      },
+      "car": {
+        "support": 92,
+        "tp": 60,
+        "fp": 17,
+        "ap50": 73.2,
+        "recall": 65.2,
+        "precision": 77.9
+      },
+      "all": {
+        "support": 117,
+        "tp": 72,
+        "fp": 33,
+        "ap50": 56.9,
+        "recall": 61.5,
+        "precision": 68.6
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 1,
+        "ap50": 99.9,
+        "recall": 96.2,
+        "precision": 96.2
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 1,
+        "ap50": 100.0,
+        "recall": 97.9,
+        "precision": 97.9
+      }
+    }
+  }
+}

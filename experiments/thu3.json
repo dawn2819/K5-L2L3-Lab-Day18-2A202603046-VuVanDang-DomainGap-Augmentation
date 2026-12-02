@@ -1,0 +1,10 @@
+{
+  "note": "Từ thu2, chỉ bật augment.fliplr=0.5 để đo riêng tác động của lật ngang lên AP50 của cả car và person trên ảnh thật.",
+  "real": 1,
+  "synth": {"count": 100},
+  "augment": {"fliplr": 0.5},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

@@ -1,0 +1,21 @@
+{
+  "note": "Lọc ảnh synthetic ban ngày có ô tô (night=0, min_car=1), loại 37 ảnh lỗi/xe buýt che khuất qua synth_exclude.txt, tăng real=3 (90 thật + 90 synth) và thêm augmentation đơn giản (scale, translate, hsv_s, hsv_v, fliplr) để thu hẹp chênh lệch kích thước và ánh sáng.",
+  "real": 3,
+  "synth": {
+    "count": 90,
+    "night": 0,
+    "min_car": 1,
+    "exclude": "experiments/synth_exclude.txt"
+  },
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.4,
+    "translate": 0.1,
+    "hsv_s": 0.3,
+    "hsv_v": 0.3
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}

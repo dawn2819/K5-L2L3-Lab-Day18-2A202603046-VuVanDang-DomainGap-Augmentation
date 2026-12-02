@@ -1,0 +1,10 @@
+{
+  "note": "Giảm synth.count từ 200 xuống 100 (giữ real=1, không augmentation) để tăng tỉ lệ ảnh thật trong lúc train và kiểm tra xem AP50 car và tổng thể có tăng không.",
+  "real": 1,
+  "synth": {"count": 100},
+  "augment": {},
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
